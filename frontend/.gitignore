@@ -1,0 +1,19 @@
+# Node dependencies
+node_modules/
+frontend/node_modules/
+
+# Build output
+dist/
+frontend/dist/
+
+# Python environments
+venv/
+venv313/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+.env.*
+!.env.example
+secrets.h
