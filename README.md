@@ -1,5 +1,10 @@
 # SafeBeat — AI-Powered Safety Wearable for Women and Children
 
+<p align="center">
+  <a href="https://safebeat-web.vercel.app/"><strong>🚀 LIVE DEMO — OPEN SAFEBEAT DASHBOARD</strong></a>
+</p>
+
+
 > **Protection with every beat.**  
 > A design-thinking and IoT proof of concept exploring automatic distress detection, personalized physiological baselines, and faster emergency communication.
 
