@@ -1,4 +1,4 @@
-# SafeBeat — AI-Powered Safety Wearable for Women and Children
+# SafeBeat — IoT Safety Wearable Proof of Concept
 
 <p align="center">
   <a href="https://safebeat-web.vercel.app/"><strong>🚀 LIVE DEMO — OPEN SAFEBEAT DASHBOARD</strong></a>
