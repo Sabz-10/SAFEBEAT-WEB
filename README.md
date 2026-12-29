@@ -106,6 +106,17 @@ The current working prototype includes:
 
 The current heart-rate value is **simulated using a potentiometer**. It is not a measurement from a MAX30102 or another physiological sensor. The current detection mechanism is a deterministic threshold-and-duration rule; **there is no trained machine-learning model in the running prototype**.
 
+### Planned hardware components not integrated into the real-time prototype
+
+The following components were part of the planned wearable design but could not be integrated into the working real-time prototype:
+
+| Component | Intended purpose |
+|---|---|
+| MAX30102 | Real-time heart-rate and SpO₂ measurement |
+| MPU6050 | Detect sudden movement, falls and unusual motion |
+| Vibration motor | Provide discreet physical feedback and countdown alerts |
+| Compact wearable enclosure with a Velcro strap | Integrate and secure the electronics in a bracelet-style form factor |
+
 ## System architecture
 
 ### Live telemetry path
