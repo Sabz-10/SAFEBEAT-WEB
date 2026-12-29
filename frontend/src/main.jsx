@@ -56,9 +56,14 @@ function App() {
     async function poll() {
       try {
         const response = await fetch(
-          `${import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"}/api/status`,
-          { signal: AbortSignal.timeout(1800) }
-        );
+  `${import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"}/api/status`,
+  {
+    signal: AbortSignal.timeout(1800),
+    headers: {
+      "ngrok-skip-browser-warning": "true"
+    }
+  }
+);
 
         if (!response.ok) throw new Error("Backend unavailable");
 
