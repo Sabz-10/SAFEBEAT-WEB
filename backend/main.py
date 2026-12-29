@@ -26,7 +26,7 @@ def reader():
 async def lifespan(app):
  stop.clear(); t=threading.Thread(target=reader,daemon=True); t.start(); yield; stop.set(); t.join(2)
 app=FastAPI(lifespan=lifespan)
-app.add_middleware(CORSMiddleware,allow_origins=['http://localhost:5173','http://127.0.0.1:5173'],allow_methods=['GET'],allow_headers=['*'])
+app.add_middleware(CORSMiddleware,allow_origins=['http://localhost:5173','http://127.0.0.1:5173','https://safebeat-web.vercel.app'],allow_methods=['GET'],allow_headers=['*'])
 @app.get('/api/status')
 def status():
  with lock: return dict(latest=latest,history=list(history),events=list(events),online=time.time()-last<5,error=error)
