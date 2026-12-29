@@ -546,39 +546,87 @@ function App() {
           <h3 className="subheading">System architecture</h3>
 
           <article className="architecture">
-            <div className="architecture-node">
-              Potentiometer + SOS / Cancel
+            <div className="architecture-stage">
+              <span className="architecture-kicker">INPUTS</span>
+              <div className="architecture-node architecture-input">
+                <strong>Potentiometer · SOS button · Cancel button</strong>
+                <span>GPIO 35 · GPIO 32 · GPIO 33</span>
+              </div>
             </div>
 
-            <div className="architecture-arrow">↓</div>
+            <div className="architecture-arrow" aria-hidden="true">↓</div>
 
-            <div className="architecture-node">
-              ESP32 + Baseline Algorithm
+            <div className="architecture-stage">
+              <span className="architecture-kicker">DEVICE-SIDE PROCESSING</span>
+              <div className="architecture-node architecture-core">
+                <strong>ESP32 · Arduino C++ firmware</strong>
+                <span>Simulated BPM → 60-second baseline → threshold and duration checks → 10-second confirmation</span>
+              </div>
             </div>
 
-            <div className="architecture-arrow">↓</div>
+            <div className="architecture-arrow" aria-hidden="true">↓</div>
 
             <div className="architecture-branches">
-              <div className="architecture-node">
-                USB Serial → FastAPI → React Dashboard
-              </div>
+              <section className="architecture-lane">
+                <span className="architecture-kicker">LIVE WEB DASHBOARD</span>
+                <div className="architecture-node">
+                  <strong>USB serial</strong>
+                  <span>115200 baud</span>
+                </div>
+                <div className="architecture-arrow" aria-hidden="true">↓</div>
+                <div className="architecture-node">
+                  <strong>Local FastAPI backend</strong>
+                  <span>PySerial reads COM5 · GET /api/status</span>
+                </div>
+                <div className="architecture-arrow" aria-hidden="true">↓</div>
+                <div className="architecture-node">
+                  <strong>ngrok HTTPS tunnel</strong>
+                  <span>Publishes the laptop's local API endpoint</span>
+                </div>
+                <div className="architecture-arrow" aria-hidden="true">↓</div>
+                <div className="architecture-node architecture-destination">
+                  <strong>Vercel-hosted React dashboard</strong>
+                  <span>Polls telemetry and displays live readings, chart and events</span>
+                </div>
+              </section>
 
-              <div className="architecture-node">
-                Wi-Fi → Telegram Bot → Test Alert
-              </div>
+              <section className="architecture-lane">
+                <span className="architecture-kicker">ALERT COMMUNICATION</span>
+                <div className="architecture-node">
+                  <strong>ESP32 Wi-Fi</strong>
+                  <span>Separate device-side network path</span>
+                </div>
+                <div className="architecture-arrow" aria-hidden="true">↓</div>
+                <div className="architecture-node">
+                  <strong>Telegram Bot API</strong>
+                  <span>Automatic anomaly test alert or manual SOS test alert</span>
+                </div>
+                <div className="architecture-arrow" aria-hidden="true">↓</div>
+                <div className="architecture-node architecture-destination">
+                  <strong>Telegram test notification</strong>
+                  <span>Delivery depends on Wi-Fi and bot configuration</span>
+                </div>
+              </section>
             </div>
+
+            <p className="architecture-note">
+              The dashboard route and Telegram route are separate. The Vercel frontend is public, while FastAPI runs on the demo laptop and is reached through ngrok. Keep the laptop, FastAPI, ngrok and USB-connected ESP32 running during a live hardware demonstration.
+            </p>
           </article>
 
           <h3 className="subheading">Technology stack</h3>
 
           <div className="tech-grid">
             {[
-              ["ESP32", "Embedded controller"],
-              ["Arduino C++", "Firmware"],
-              ["FastAPI", "Local backend"],
-              ["React", "Live dashboard"],
-              ["PySerial", "USB communication"],
-              ["Telegram", "Test notifications"]
+              ["ESP32", "Embedded controller and device-side logic"],
+              ["Arduino C++", "Firmware and threshold-based detection"],
+              ["FastAPI", "Local Python status API"],
+              ["PySerial", "USB serial telemetry at 115200 baud"],
+              ["ngrok", "HTTPS tunnel to the laptop backend"],
+              ["React + Vite", "Dashboard interface and frontend build"],
+              ["Vercel", "Public frontend hosting"],
+              ["Recharts", "Live telemetry visualization"],
+              ["Telegram Bot API", "ESP32 Wi-Fi test notifications"]
             ].map(([name, role]) => (
               <article key={name}>
                 <h3>{name}</h3>
@@ -600,7 +648,9 @@ function App() {
               <p>✓ Threshold-based anomaly detection</p>
               <p>✓ Manual SOS and cancellation</p>
               <p>✓ Telegram test notifications</p>
-              <p>✓ Local monitoring dashboard</p>
+              <p>✓ React dashboard deployed on Vercel</p>
+              <p>✓ ngrok HTTPS access to the local FastAPI API</p>
+              <p>✓ Live telemetry, chart and event history</p>
             </article>
 
             <article>
