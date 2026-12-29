@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+venv*/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# Environment files and local credentials
+.env
+.env.*
+!.env.example
+secrets.h
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
