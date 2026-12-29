@@ -1271,3 +1271,126 @@ footer .team-names {
     color: #c5d8ff;
     margin: 22px 0;
 }
+
+/* End-to-end architecture: deployment-aware, responsive flow */
+.architecture {
+    width: 100%;
+    box-sizing: border-box;
+    gap: 16px;
+    background: linear-gradient(145deg, #ffffff08, #ffffff02);
+    border: 1px solid #ffffff16;
+}
+
+.architecture-stage {
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+}
+
+.architecture-kicker {
+    display: block;
+    color: #86adff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-align: center;
+}
+
+.architecture-node {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 15px 18px;
+    color: #e7efff;
+    overflow-wrap: anywhere;
+}
+
+.architecture-node strong {
+    color: #f4f7ff;
+    font-size: 14px;
+}
+
+.architecture-node span {
+    color: #a9bbdc;
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.architecture-input {
+    border-color: #548bff55;
+}
+
+.architecture-core {
+    border-color: #8d80ff55;
+    background: linear-gradient(135deg, #403a9b35, #397bff12);
+}
+
+.architecture-branches {
+    max-width: 1040px;
+    align-items: stretch;
+}
+
+.architecture-lane {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 18px;
+    border: 1px solid #ffffff18;
+    border-radius: 18px;
+    background: #ffffff05;
+}
+
+.architecture-lane .architecture-kicker {
+    margin-bottom: 4px;
+}
+
+.architecture-lane .architecture-arrow {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.architecture-destination {
+    border-color: #52efb055;
+    background: #00d9910d;
+}
+
+.architecture-note {
+    width: 100%;
+    max-width: 1040px;
+    box-sizing: border-box;
+    margin: 2px 0 0;
+    padding: 14px 16px;
+    border-left: 3px solid #548bff;
+    border-radius: 10px;
+    background: #397bff10;
+    color: #b9c9e8;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+    .architecture {
+        padding: 18px;
+    }
+
+    .architecture-branches {
+        grid-template-columns: 1fr;
+    }
+
+    .architecture-lane {
+        padding: 14px;
+    }
+
+    .architecture-node {
+        padding: 13px 14px;
+    }
+}
