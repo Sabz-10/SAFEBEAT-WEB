@@ -192,10 +192,13 @@ The repository currently contains the web application and Python backend:
 
 ```text
 SAFEBEAT-WEB/
+├── .gitignore
+├── README.md
 ├── backend/
 │   ├── main.py
 │   └── requirements.txt
 └── frontend/
+    ├── .gitignore
     ├── package.json
     └── src/
         ├── main.jsx
